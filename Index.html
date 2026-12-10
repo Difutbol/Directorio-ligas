@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Directorio de Ligas — DIFÚTBOL 2026</title>
+<meta name="description" content="Directorio oficial de las Ligas de Fútbol afiliadas a DIFÚTBOL: presidentes, direcciones, teléfonos y correos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14224E; --navy-light:#1E3268; --gold:#C9A227;
+    --bg:#f0f4f8; --card:#fff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --danger:#dc2626; --success:#059669; --wa:#25D366; --wa-dark:#128C7E;
+    --soft-blue:#eef1f8; --soft-red:#fef2f2; --soft-orange:#fffbeb; --soft-green:#ecfdf5;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:13px}
+  button,input{font-family:inherit}
+  a{color:inherit}
+  .oculto{display:none!important}
+
+  /* ===== TOPBAR ===== */
+  .topbar{background:var(--navy);color:#fff;height:56px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 24px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(20,34,78,.25)}
+  .topbar-left{display:flex;align-items:center;gap:14px;align-self:flex-start;height:100%}
+  .logo-badge{background:#fff;height:40px;display:flex;align-items:center;padding:0 14px;border-radius:0 0 8px 8px;
+    border-top:3px solid var(--gold);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+  .topbar-logo{height:24px;width:auto;display:block}
+  .topbar-sep{width:1px;height:22px;background:rgba(255,255,255,.25);align-self:center}
+  .topbar-txt{align-self:center}
+  .topbar-title{font-size:14px;font-weight:800;letter-spacing:.2px}
+  .topbar-sub{font-size:11px;opacity:.75}
+  .topbar-right{display:flex;align-items:center;gap:8px}
+  .topbar-badge{font-size:11px;font-weight:600;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .top-btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer}
+  .top-btn:hover{background:rgba(255,255,255,.12)}
+
+  /* ===== APP ===== */
+  .app{max-width:1280px;margin:0 auto;padding:20px 20px 40px}
+
+  .search-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+  .search-card-title{font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .icon-box{width:26px;height:26px;background:var(--soft-blue);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .search-box{flex:1 1 280px;position:relative}
+  .search-box input{width:100%;padding:11px 38px 11px 14px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;outline:none;background:#fff}
+  .search-box input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,42,107,.12)}
+  .search-box .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:#f1f5f9;color:var(--muted);width:24px;height:24px;border-radius:999px;cursor:pointer;font-size:12px}
+  .pill{background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .pill b{color:var(--navy)}
+  .letras{display:flex;gap:4px;overflow-x:auto;margin-top:12px;padding-bottom:2px}
+  .letras::-webkit-scrollbar{display:none}
+  .letra{flex-shrink:0;min-width:30px;height:28px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .letra:hover{border-color:#c7cff0;color:var(--navy)}
+  .letra.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  /* ===== TARJETAS ===== */
+  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.05);
+    display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .15s,border-color .15s}
+  .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.08);border-color:rgba(20,34,78,.3)}
+  .card-head{display:flex;align-items:center;gap:12px;padding:14px 14px 12px;border-bottom:1px solid #f1f5f9}
+  .avatar{width:42px;height:42px;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none;border-bottom:3px solid var(--gold)}
+  .liga{font-size:15px;font-weight:800;color:var(--navy);line-height:1.2}
+  .pres{color:var(--muted);font-size:12px;margin-top:2px}
+  .pres b{color:var(--text);font-weight:700}
+  .btn-ficha{margin-left:auto;flex:none}
+
+  .bloque{padding:10px 14px;border-bottom:1px solid #f1f5f9}
+  .bloque:last-child{border-bottom:none}
+  .bloque-tit{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .item{display:flex;align-items:center;gap:8px;padding:5px 0}
+  .item + .item{border-top:1px dashed #eef2f7}
+  .item-txt{flex:1;min-width:0;font-size:13px;line-height:1.35;word-break:break-word}
+  .item-txt a{text-decoration:none;font-weight:600}
+  .item-txt a:hover{text-decoration:underline;color:var(--navy)}
+  .tipo{display:inline-block;font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;background:#f1f5f9;color:#475569}
+  .tipo.cel{background:var(--soft-green);color:#166534}
+  .acciones{display:flex;gap:5px;flex:none}
+  .ab{height:30px;min-width:30px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:12px;font-weight:700;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;transition:all .15s;white-space:nowrap}
+  .ab:hover{background:var(--soft-blue);border-color:#c7cff0}
+  .ab svg{width:15px;height:15px;flex:none}
+  .ab.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .ab.wa:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
+  .ab.maps{background:var(--soft-blue);border-color:#c7cff0}
+  .ab.ok{background:var(--soft-green);border-color:#a7f3d0;color:#166534}
+  .sin{color:var(--muted);font-style:italic;font-size:12px}
+
+  .vacio{background:var(--card);border:1px dashed #cbd5e1;border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
+  .alert-err{background:var(--soft-red);border:1px solid #fecaca;color:#991b1b;border-radius:8px;padding:12px 14px;font-size:13px;font-weight:600;grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+  /* Skeleton */
+  .sk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;height:260px;display:flex;flex-direction:column;gap:12px}
+  .sk{background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%;animation:sh 1.3s infinite;border-radius:5px}
+  @keyframes sh{to{background-position:-200% 0}}
+
+  /* Pie */
+  .pie{margin-top:28px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;border-top:3px solid var(--gold)}
+  .pie strong{font-size:14px;font-weight:800}
+  .pie .d{font-size:12px;opacity:.85;display:flex;align-items:center;gap:6px}
+  .pie a{color:#fff;font-weight:700}
+
+  /* Toast */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;
+    font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:all .2s;z-index:300;border-bottom:2px solid var(--gold)}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .arriba{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border-radius:999px;border:none;background:var(--navy);color:#fff;font-size:18px;cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+  .arriba.on{opacity:1;pointer-events:auto}
+
+  @media (max-width:760px){
+    .topbar{padding:0 14px}
+    .topbar-sep,.topbar-sub,.top-btn .txt{display:none}
+    .topbar-title{font-size:13px;white-space:nowrap}
+    .top-btn{width:32px;height:32px;padding:0;font-size:14px}
+    .logo-badge{padding:0 10px}
+    #topCount{display:none}
+    .app{padding:14px 12px 70px}
+    .lista{grid-template-columns:1fr}
+    .ab{height:34px;min-width:34px}
+    .ab .lbl{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-badge">
+      <img class="topbar-logo" src="https://lh3.googleusercontent.com/d/1Fywa8gp80GLg49ZRyOLPxpAfwSnYZVzW" alt="DIFÚTBOL"
+        onerror="this.style.display='none';document.getElementById('fbLogo').style.display='block';">
+      <span id="fbLogo" style="display:none;font-size:15px;font-weight:700;color:#0f172a;">DIFÚTBOL</span>
+    </div>
+    <div class="topbar-sep"></div>
+    <div class="topbar-txt">
+      <div class="topbar-title">Directorio de Ligas</div>
+      <div class="topbar-sub">DIFÚTBOL — 2026</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-badge" id="topCount">—</span>
+    <button class="top-btn" id="btnRecargar" title="Actualizar datos">⟳<span class="txt"> Actualizar</span></button>
+  </div>
+</div>
+
+<div class="app">
+  <div class="search-card">
+    <div class="search-card-title"><span class="icon-box">🔎</span>Buscar liga</div>
+    <div class="search-row">
+      <div class="search-box">
+        <input id="q" type="search" placeholder="Liga, presidente, ciudad, teléfono o correo…" autocomplete="off">
+        <button class="clear oculto" id="qClear" aria-label="Borrar búsqueda">✕</button>
+      </div>
+      <span class="pill" id="resumen">Cargando…</span>
+    </div>
+    <div class="letras" id="letras"></div>
+  </div>
+
+  <div class="lista" id="lista"></div>
+
+  <div class="pie">
+    <strong>DIFÚTBOL</strong>
+    <span class="d">📍 <span id="pDir"></span></span>
+    <span class="d">📞 <span id="pTel"></span></span>
+    <span class="d">🌐 <a id="pWeb" target="_blank" rel="noopener"></a></span>
+    <span class="d" style="opacity:.6">Actualizado: <span id="pFecha"></span></span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="arriba" id="arriba" aria-label="Volver arriba">↑</button>
+
+<script>
+/* ================= CONFIGURACIÓN ================= */
+// CSV publicado de la pestaña «Ligas» (Archivo › Compartir › Publicar en la Web › Valores separados por comas)
+const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTyHq_HgrBH_-EICYmzxcpzFrLtuUB76XAyDxHfFNOdckDF534dX08OPfJRnF8D7gxkAM9sF7vkO9gz/pub?gid=0&single=true&output=csv';
+
+// Datos del pie de página (cámbielos aquí cuando cambien)
+const DIFUTBOL = {
+  direccion: 'Cra 45 A # 94-06, Bogotá D.C., Colombia',
+  telefonos: 'Tel. 518 5505 · Cel. 315-333 3443',
+  web: 'www.difutbol.org',
+  actualizado: 'Septiembre 2026'
+};
+
+// Ciudad/departamento que se agrega a la dirección para que Google Maps la ubique bien
+const UBICACION_MAPS = {
+  'FFAA':'Bogotá', 'BOGOTA':'Bogotá D.C.', 'VALLE':'Valle del Cauca', 'NORTE SANTANDER':'Norte de Santander',
+  'GUAJIRA':'La Guajira', 'SAN ANDRES':'San Andrés Isla', 'ATLANTICO':'Barranquilla, Atlántico'
+};
+/* ================================================= */
+
+const $ = id => document.getElementById(id);
+let LIGAS = [], letraSel = '';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sinTildes = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = s => sinTildes(s).toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const titulo = s => String(s ?? '').toLowerCase().replace(/(^|[\s\-.(])([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase());
+const partes = s => String(s ?? '').split(/\n|;|\s\/\s/).map(x => x.trim()).filter(Boolean);
+
+const ICO = {
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.95 1.52 5.67L.58 23.3l5.7-1.5a11.33 11.33 0 0 0 5.75 1.47h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
+
+/* ---------- CSV (soporta celdas con saltos de línea y comillas) ---------- */
+function parseCSV(t){
+  const rows = []; let row = [], f = '', q = false;
+  t = t.replace(/^﻿/, '');
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (q){
+      if (c === '"'){ if (t[i+1] === '"'){ f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ','){ row.push(f); f = ''; }
+    else if (c === '\n'){ row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+
+function aLigas(rows){
+  const head = (rows[0] || []).map(norm);
+  const col = nombre => head.findIndex(h => h.startsWith(nombre));
+  const ix = { liga: col('LIGA'), pres: col('PRESIDENTE'), dir: col('DIRECCION'), tel: col('TELEFONO'), cel: col('CELULAR'), mail: col('CORREO') };
+  if (ix.liga < 0) throw new Error('No se encontró la columna «LIGA» en el CSV.');
+  const v = (r, k) => ix[k] >= 0 ? String(r[ix[k]] ?? '').trim() : '';
+  return rows.slice(1)
+    .map(r => ({ liga: v(r,'liga'), pres: v(r,'pres'), dir: v(r,'dir'), tel: v(r,'tel'), cel: v(r,'cel'), mail: v(r,'mail') }))
+    .filter(l => l.liga)
+    .sort((a, b) => a.liga.localeCompare(b.liga, 'es', { sensitivity: 'base' }));
+}
+
+/* ---------- Teléfonos Colombia ---------- */
+// 10 dígitos que empiezan por 3 → celular (llamar + WhatsApp); 10 dígitos que empiezan por 60 → fijo (llamar)
+function telefonos(l){
+  const vistos = new Set(), out = [];
+  [...partes(l.tel), ...partes(l.cel)].forEach(txt => {
+    let d = txt.replace(/\D/g, '');
+    if (d.startsWith('57') && d.length === 12) d = d.slice(2);
+    const key = d || txt;
+    if (vistos.has(key)) return; vistos.add(key);
+    let tipo = 'otro';
+    if (d.length === 10 && d[0] === '3') tipo = 'cel';
+    else if (d.length === 10 && d.startsWith('60')) tipo = 'fijo';
+    let ver = txt;
+    if (tipo === 'cel') ver = d.slice(0,3) + ' ' + d.slice(3,6) + ' ' + d.slice(6);
+    if (tipo === 'fijo') ver = '(' + d.slice(0,3) + ') ' + d.slice(3,6) + ' ' + d.slice(6);
+    out.push({ txt, d, tipo, ver });
+  });
+  return out;
+}
+
+function mapsUrl(l){
+  const k = norm(l.liga).replace(/ /g, '') === 'FFAA' ? 'FFAA' : norm(l.liga);
+  const lugar = UBICACION_MAPS[k] || titulo(l.liga);
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l.dir + ', ' + lugar + ', Colombia');
+}
+
+function iniciales(n){
+  const p = sinTildes(n).replace(/\./g, '').split(/\s+/).filter(Boolean);
+  return (p.length > 1 ? p[0][0] + p[1][0] : p[0].slice(0, 2)).toUpperCase();
+}
+
+/* ---------- Tarjeta ---------- */
+function botonCopiar(texto, etiqueta){
+  return '<button class="ab" data-copiar="' + esc(texto) + '" data-msg="' + esc(etiqueta) + '" title="Copiar">' + ICO.copy + '</button>';
+}
+
+function fichaTexto(l){
+  const t = telefonos(l).map(x => x.ver).join(' / ');
+  return 'LIGA ' + l.liga +
+    (l.pres ? '\nPresidente: ' + titulo(l.pres) : '') +
+    (l.dir ? '\nDirección: ' + l.dir : '') +
+    (t ? '\nTeléfonos: ' + t : '') +
+    (l.mail ? '\nCorreo: ' + partes(l.mail).join(', ') : '');
+}
+
+function tarjeta(l){
+  const tels = telefonos(l), mails = partes(l.mail);
+
+  const bTel = tels.length ? tels.map(t => {
+    let acc = '';
+    if (t.tipo === 'cel') acc += '<a class="ab wa" href="https://wa.me/57' + t.d + '" target="_blank" rel="noopener" title="Escribir por WhatsApp">' + ICO.wa + '<span class="lbl">WhatsApp</span></a>';
+    if (t.tipo !== 'otro') acc += '<a class="ab" href="tel:+57' + t.d + '" title="Llamar">' + ICO.tel + '</a>';
+    acc += botonCopiar(t.tipo === 'otro' ? t.txt : t.d, 'Número copiado');
+    const num = t.tipo === 'otro'
+      ? esc(t.txt)
+      : '<a href="tel:+57' + t.d + '">' + esc(t.ver) + '</a><span class="tipo ' + (t.tipo === 'cel' ? 'cel' : '') + '">' + (t.tipo === 'cel' ? 'Celular' : 'Fijo') + '</span>';
+    return '<div class="item"><div class="item-txt">' + num + '</div><div class="acciones">' + acc + '</div></div>';
+  }).join('') : '<div class="sin">Sin teléfono registrado</div>';
+
+  const bMail = mails.length ? mails.map(m =>
+    '<div class="item"><div class="item-txt"><a href="mailto:' + esc(m) + '">' + esc(m) + '</a></div><div class="acciones">' +
+      '<a class="ab" href="mailto:' + esc(m) + '" title="Enviar correo">' + ICO.mail + '</a>' +
+      botonCopiar(m, 'Correo copiado') +
+    '</div></div>').join('') : '<div class="sin">Sin correo registrado</div>';
+
+  const bDir = l.dir
+    ? '<div class="item"><div class="item-txt">' + esc(l.dir) + '</div><div class="acciones">' +
+        '<a class="ab maps" href="' + esc(mapsUrl(l)) + '" target="_blank" rel="noopener" title="Abrir en Google Maps">' + ICO.pin + '<span class="lbl">Mapa</span></a>' +
+        botonCopiar(l.dir, 'Dirección copiada') +
+      '</div></div>'
+    : '<div class="sin">Sin dirección registrada</div>';
+
+  return '<div class="card">' +
+    '<div class="card-head"><div class="avatar">' + esc(iniciales(l.liga)) + '</div>' +
+      '<div style="min-width:0"><div class="liga">Liga ' + esc(l.liga) + '</div>' +
+      (l.pres ? '<div class="pres">Presidente: <b>' + esc(titulo(l.pres)) + '</b></div>' : '') + '</div>' +
+      '<button class="ab btn-ficha" data-copiar="' + esc(fichaTexto(l)) + '" data-msg="Ficha completa copiada" title="Copiar todos los datos de la liga">' + ICO.copy + '<span class="lbl">Ficha</span></button>' +
+    '</div>' +
+    '<div class="bloque"><div class="bloque-tit">📍 Dirección</div>' + bDir + '</div>' +
+    '<div class="bloque"><div class="bloque-tit">📞 Teléfonos</div>' + bTel + '</div>' +
+    '<div class="bloque"><div class="bloque-tit">✉️ Correos</div>' + bMail + '</div>' +
+  '</div>';
+}
+
+/* ---------- Render ---------- */
+function render(){
+  const q = norm($('q').value);
+  const qDig = $('q').value.replace(/\D/g, '');
+  $('qClear').classList.toggle('oculto', !$('q').value);
+  const res = LIGAS.filter(l => {
+    if (letraSel && norm(l.liga)[0] !== letraSel) return false;
+    if (!q) return true;
+    const txt = norm([l.liga, l.pres, l.dir, l.mail, l.tel, l.cel].join(' ')).toUpperCase();
+    const dig = (l.tel + ' ' + l.cel).replace(/\D/g, '');
+    return q.split(' ').every(p => txt.includes(p)) || (qDig.length >= 4 && dig.includes(qDig));
+  });
+  $('resumen').innerHTML = '<b>' + res.length + '</b> de ' + LIGAS.length + ' ligas';
+  $('lista').innerHTML = res.length ? res.map(tarjeta).join('')
+    : '<div class="vacio">No encontramos ligas con «' + esc($('q').value) + '». Pruebe con otra palabra.</div>';
+}
+
+function renderLetras(){
+  const letras = [...new Set(LIGAS.map(l => norm(l.liga)[0]).filter(Boolean))].sort();
+  $('letras').innerHTML = '<button class="letra on" data-l="">Todas</button>' + letras.map(x => '<button class="letra" data-l="' + x + '">' + x + '</button>').join('');
+}
+
+function skeleton(){
+  $('lista').innerHTML = Array(6).fill('<div class="sk-card"><div style="display:flex;gap:12px;align-items:center"><div class="sk" style="width:42px;height:42px;border-radius:10px"></div><div style="flex:1"><div class="sk" style="height:14px;width:55%;margin-bottom:8px"></div><div class="sk" style="height:10px;width:75%"></div></div></div><div class="sk" style="height:34px"></div><div class="sk" style="height:34px"></div><div class="sk" style="height:34px"></div></div>').join('');
+}
+
+async function cargar(){
+  if (!LIGAS.length) skeleton();
+  try {
+    const r = await fetch(CSV_URL + (CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('El servidor respondió ' + r.status);
+    LIGAS = aLigas(parseCSV(await r.text()));
+    $('topCount').textContent = LIGAS.length + ' ligas';
+    renderLetras(); render();
+  } catch (e) {
+    $('resumen').textContent = 'Sin datos';
+    $('lista').innerHTML = '<div class="alert-err"><span>❌ No se pudo cargar el directorio: ' + esc(e.message) + '</span><button class="ab" onclick="cargar()">Reintentar</button></div>';
+  }
+}
+
+/* ---------- Copiar ---------- */
+let toastT;
+function toast(msg){ const t = $('toast'); t.textContent = '✓ ' + msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
+async function copiar(txt){
+  try { await navigator.clipboard.writeText(txt); return true; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
+  }
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copiar]');
+  if (b){
+    if (await copiar(b.dataset.copiar)){ toast(b.dataset.msg || 'Copiado'); b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1200); }
+    else toast('No se pudo copiar');
+    return;
+  }
+  const le = e.target.closest('.letra');
+  if (le){ letraSel = le.dataset.l; document.querySelectorAll('.letra').forEach(x => x.classList.toggle('on', x === le)); render(); }
+});
+$('q').addEventListener('input', render);
+$('qClear').onclick = () => { $('q').value = ''; render(); $('q').focus(); };
+$('btnRecargar').onclick = cargar;
+$('arriba').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+window.addEventListener('scroll', () => $('arriba').classList.toggle('on', window.scrollY > 500));
+
+$('pDir').textContent = DIFUTBOL.direccion;
+$('pTel').textContent = DIFUTBOL.telefonos;
+$('pWeb').textContent = DIFUTBOL.web; $('pWeb').href = 'https://' + DIFUTBOL.web;
+$('pFecha').textContent = DIFUTBOL.actualizado;
+
+cargar();
+</script>
+</body>
+</html>
